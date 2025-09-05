@@ -24,7 +24,7 @@ type RunResult = {
 type FeishuItem = { id: string; name: string };
 type FeishuField = { id: string; name: string; type?: number };
 
-const API_BASE = "http://localhost:8000";
+const API_BASE = "";
 const AUTH_TOKEN = ""; // 如果后端启用了 API_BEARER_TOKEN，这里填相同值
 
 /** ---- 通用请求 ---- */

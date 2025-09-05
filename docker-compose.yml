@@ -1,0 +1,59 @@
+version: "3.8"
+
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: myapp_postgres
+    restart: unless-stopped
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    environment:
+      - POSTGRES_USER=user
+      - POSTGRES_PASSWORD=password
+      - POSTGRES_DB=appdb
+    ports:
+      # 如果你想从你的电脑直接连接数据库进行调试，可以取消下面这行注释
+      # - "5432:5432"
+
+  backend:
+    build: ./backend
+    container_name: myapp_backend
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+    environment:
+      # 数据库连接URL，要和上面 db 服务的配置保持一致
+      - DATABASE_URL=postgresql+asyncpg://user:password@db/appdb
+
+      # #############################################################
+      # 【👉 请在这里填入你的信息】
+      # #############################################################
+      - FEISHU_APP_ID=cli_a8808cf3177cd00e
+      - FEISHU_APP_SECRET=DOwB3SOpKPZJFbpv0VcTkh2eD0ePIKBP
+      - HNSHI_BASE_URL=https://bi.ttcadvisory.com
+      - HNSHI_CLIENT_ID=c08ca7c77b714ea68c5d0ad9dc8d0940
+      - HNSHI_CLIENT_SECRET=1022c781c99b418c9ce752f107f3d883
+      # 如果需要API令牌认证，请取消注释并设置一个复杂的密码
+      # - API_BEARER_TOKEN=【👉 设置一个安全的随机字符串】
+      # #############################################################
+
+  # export FEISHU_APP_ID=cli_a8808cf3177cd00e
+  # export FEISHU_APP_SECRET=DOwB3SOpKPZJFbpv0VcTkh2eD0ePIKBP
+
+  # export HNSHI_BASE_URL=https://bi.ttcadvisory.com
+  # export HNSHI_CLIENT_ID=c08ca7c77b714ea68c5d0ad9dc8d0940
+  # export HNSHI_CLIENT_SECRET=1022c781c99b418c9ce752f107f3d883
+
+  frontend:
+    build: ./frontend
+    container_name: myapp_frontend
+    restart: unless-stopped
+    ports:
+      - "8080:80" # 将前端的80端口映射到你电脑的8080端口
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:
