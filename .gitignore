@@ -1,0 +1,19 @@
+# Python / venv
+venv/
+__pycache__/
+*.pyc
+
+# Node.js / node_modules
+node_modules/
+dist/
+build/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# IDE and OS specific files
+.vscode/
+.idea/
+.DS_Store
